@@ -84,8 +84,8 @@ export function answerSchemaFor(constraints: SlotConstraints): z.ZodType<AnswerP
       return textSchemaFor(constraints);
     case 'enum':
       // `z.enum` needs a compile-time tuple; config enums are runtime data, so membership is
-      // a refinement. The error message carries the allowed values because channel surfaces
-      // relay engine messages verbatim.
+      // a refinement. The error message carries the allowed values because callers relay
+      // engine messages verbatim.
       return z
         .string()
         .refine(

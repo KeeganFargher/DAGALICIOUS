@@ -5,7 +5,7 @@ import { slotIdSchema } from './ids.js';
 import { requirementSchema } from './requirement.js';
 
 // Parameterized options are graph structure: the params are slot ids whose answers feed the
-// endpoint. Hiding the parameterization inside a component would make it invisible to
+// endpoint. Hiding the parameterization anywhere downstream would make it invisible to
 // invalidation and to the config checks.
 export const optionsSourceSchema = z
   .object({

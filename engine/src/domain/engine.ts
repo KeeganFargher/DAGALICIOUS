@@ -91,8 +91,8 @@ function ineligibilityReason(status: Exclude<SlotStatus, 'open'>): EligibilityRe
   }
 }
 
-// Batch submission is what lets one composite web screen or one extracted chat message
-// answer {year, make, model} at once. Two-phase by design:
+// Batch submission is what lets a caller answer {year, make, model} in one go regardless of
+// how the values were gathered upstream. Two-phase by design:
 //   A. parse every value first — a batch with one bad value must change nothing;
 //   B. apply in declaration (= topological) order, requiring each slot to be `open` against
 //      the draft at its turn — an intra-batch dependency is applied before its dependent, so

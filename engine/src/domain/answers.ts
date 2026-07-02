@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { slotIdSchema } from './ids.js';
 
-// Answers are JSON-serializable primitives only. Structured answers would smuggle multi-slot
-// screens into the domain; a "composite" answer is always several slots submitted as a batch.
+// Answers are JSON-serializable primitives only. Structured answers would smuggle grouped
+// capture shapes into the domain; a "composite" answer is always several slots in one batch.
 export const answerPrimitiveSchema = z.union([z.string(), z.number(), z.boolean()]);
 
 export type AnswerPrimitive = z.infer<typeof answerPrimitiveSchema>;

@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
 // Dot-namespacing is mandatory, not conventional: slot ids are the stable public contract
-// shared by config, bindings, HTTP payloads and stored state, so we reject anything that
-// does not look like `namespace.name` at the boundary instead of discovering it later.
+// shared by config, transport payloads and stored state, so we reject anything that does
+// not look like `namespace.name` at the boundary instead of discovering it later.
 export const slotIdSchema = z
   .string()
   .regex(
