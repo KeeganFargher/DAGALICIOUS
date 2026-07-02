@@ -5,7 +5,9 @@ import tseslint from 'typescript-eslint';
 // impossible check is deleted rather than shipped.
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/node_modules/**', 'eslint.config.js'],
+    // scripts/ holds plain-JS dev utilities (visual smoke) outside any tsconfig; the
+    // type-aware ruleset governs the TypeScript sources.
+    ignores: ['**/dist/**', '**/node_modules/**', 'eslint.config.js', 'scripts/**'],
   },
   ...tseslint.configs.recommendedTypeChecked,
   {
