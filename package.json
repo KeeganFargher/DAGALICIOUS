@@ -1,0 +1,24 @@
+{
+  "name": "dagalicious",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "engine",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n engine,web,app,whatsapp -c blue,green,magenta,yellow \"npm run dev -w @dagalicious/engine\" \"npm run dev -w @dagalicious/web\" \"npm run dev -w @dagalicious/app\" \"npm run dev -w @dagalicious/whatsapp\"",
+    "test": "npm run test -w @dagalicious/engine",
+    "typecheck": "npm run typecheck --workspaces",
+    "build": "npm run build --workspaces",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.20.0",
+    "playwright": "^1.50.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.0"
+  }
+}

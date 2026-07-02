@@ -1,0 +1,19 @@
+{
+  "name": "@dagalicious/app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174 --strictPort",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"no tests for surface demo\" && exit 0",
+    "preview": "vite preview --port 5174 --strictPort"
+  },
+  "dependencies": {
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}
